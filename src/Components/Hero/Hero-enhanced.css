@@ -1,0 +1,390 @@
+/* =============================================================================
+   Hero-enhanced.css — VIGASI Hero Section (Enhanced)
+   Exact font sizes from design + Perfect mobile optimization
+   ============================================================================= */
+
+/* ─── Section Wrapper ─────────────────────────────────────────────────────── */
+.hero-enhanced {
+  position:       relative;
+  padding-top:    clamp(100px, 14vh, 160px);
+  padding-bottom: clamp(80px, 10vh, 120px);
+  background:     var(--bg-main);
+  overflow:       hidden;
+  z-index:       1;
+}
+
+/* Ambient glow background */
+.hero-enhanced::before {
+  content:        '';
+  position:       absolute;
+  top:            -20%;
+  left:           50%;
+  transform:      translateX(-50%);
+  width:          min(900px, 100vw);
+  height:         600px;
+  background:     radial-gradient(ellipse at center,
+    rgba(99, 91, 255, 0.14) 0%,
+    rgba(0, 212, 255, 0.06) 40%,
+    transparent 70%);
+  pointer-events: none;
+  z-index:       -1;
+}
+
+/* ─── Container ───────────────────────────────────────────────────────────── */
+.hero-enhanced__container {
+  max-width:      1200px;
+  margin:        0 auto;
+  padding:       0 clamp(16px, 5vw, 48px);
+  text-align:    center;
+  display:       flex;
+  flex-direction: column;
+  align-items:   center;
+}
+
+/* ─── Badge Label ─────────────────────────────────────────────────────────── */
+.hero-enhanced__badge {
+  display:        inline-flex;
+  align-items:    center;
+  gap:            8px;
+  padding:        8px 20px;
+  background:     rgba(99, 91, 255, 0.12);
+  border:         1px solid rgba(99, 91, 255, 0.25);
+  border-radius:  var(--radius-pill);
+  font-family:    'Inter', sans-serif;
+  font-size:      13px;
+  font-weight:    600;
+  color:          var(--brand-accent);
+  letter-spacing: 0.5px;
+  margin-bottom:  clamp(32px, 4vh, 48px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.hero-enhanced__badge::before {
+  content:        '';
+  width:          6px;
+  height:         6px;
+  background:     var(--brand-accent);
+  border-radius:  50%;
+  box-shadow:     0 0 8px var(--brand-accent);
+  animation:      pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.6; transform: scale(1.1); }
+}
+
+/* ─── Title — Exact Sizing from Design ────────────────────────────────────── */
+.hero-enhanced__title {
+  font-family:    'Inter', sans-serif;
+  font-size:      clamp(36px, 6vw, 72px);  /* 72px desktop → 36px mobile */
+  font-weight:    800;
+  line-height:    1.1;
+  letter-spacing: -0.03em;
+  margin-bottom:  clamp(24px, 3vh, 36px);
+  max-width:      min(950px, 95vw);
+  word-wrap:      break-word;
+  display:        flex;
+  flex-wrap:      wrap;
+  align-items:    baseline;
+  justify-content: center;
+  gap:            0.25em;
+}
+
+.hero-enhanced__title-regular {
+  color:          var(--text-primary);
+  font-weight:    800;
+}
+
+.hero-enhanced__title-gradient {
+  background:     var(--gradient-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight:    800;
+}
+
+/* ─── Subtitle — Exact Sizing ─────────────────────────────────────────────── */
+.hero-enhanced__subtitle {
+  font-family:    'Roboto', sans-serif;
+  font-size:      clamp(15px, 1.8vw, 18px);  /* 18px desktop → 15px mobile */
+  font-weight:    400;
+  color:          var(--text-secondary);
+  line-height:    1.7;
+  max-width:      min(680px, 90vw);
+  margin:        0 auto clamp(56px, 7vh, 80px);
+  letter-spacing: 0.01em;
+}
+
+.hero-enhanced__br {
+  display: block;
+}
+
+/* ─── Stats Grid — Perfect Responsiveness ──────────────────────────────────── */
+.hero-enhanced__stats {
+  display:               grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap:                   clamp(12px, 2vw, 20px);
+  width:                 100%;
+  max-width:             min(1000px, 95vw);
+  margin:               0 auto;
+}
+
+/* ─── Stat Card — Enhanced Hover Effect ────────────────────────────────────── */
+.hero-enhanced__stat-card {
+  position:        relative;
+  background:      var(--bg-glass);
+  border:          1px solid var(--border-color);
+  border-radius:   var(--radius-lg);
+  padding:         clamp(20px, 3vw, 32px) clamp(16px, 2.5vw, 28px);
+  display:         flex;
+  flex-direction: column;
+  align-items:    center;
+  justify-content: center;
+  gap:            clamp(8px, 1.2vw, 12px);
+  min-height:     clamp(110px, 15vw, 140px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:     var(--shadow-card);
+  transition:     transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.4s ease,
+                  border-color 0.4s ease,
+                  background 0.4s ease;
+  cursor:         default;
+}
+
+/* Glow layer (hidden by default) */
+.hero-enhanced__stat-card::before {
+  content:        '';
+  position:       absolute;
+  inset:         -1px;
+  border-radius:  inherit;
+  background:     var(--gradient-brand);
+  opacity:        0;
+  transition:     opacity 0.4s ease;
+  pointer-events: none;
+  z-index:       -1;
+  filter:        blur(12px);
+}
+
+/* HOVER EFFECT: Card lifts + glows */
+.hero-enhanced__stat-card:hover {
+  transform:      translateY(-8px);
+  border-color:   rgba(99, 91, 255, 0.5);
+  background:     rgba(15, 23, 42, 0.8);
+  box-shadow:     var(--shadow-elevated),
+                  0 0 32px rgba(99, 91, 255, 0.3);
+}
+
+.hero-enhanced__stat-card:hover::before {
+  opacity: 0.15;
+}
+
+/* Stat Number */
+.hero-enhanced__stat-number {
+  font-family:    'Inter', sans-serif;
+  font-size:      clamp(32px, 4.5vw, 52px);  /* 52px desktop → 32px mobile */
+  font-weight:    800;
+  letter-spacing: -0.03em;
+  line-height:    1;
+  background:     var(--gradient-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  transition:     transform 0.3s ease;
+}
+
+.hero-enhanced__stat-card:hover .hero-enhanced__stat-number {
+  transform: scale(1.05);
+}
+
+/* Stat Label */
+.hero-enhanced__stat-label {
+  font-family:    'Inter', sans-serif;
+  font-size:      clamp(10px, 1.1vw, 12px);  /* 12px desktop → 10px mobile */
+  font-weight:    600;
+  color:          var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-align:     center;
+  line-height:    1.4;
+  transition:     color 0.3s ease;
+}
+
+.hero-enhanced__stat-card:hover .hero-enhanced__stat-label {
+  color: var(--text-primary);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE BREAKPOINTS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Large Tablet — 1024px ──────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .hero-enhanced {
+    padding-top:    100px;
+    padding-bottom: 80px;
+  }
+
+  .hero-enhanced__stats {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 520px;
+    gap: 14px;
+  }
+}
+
+/* ─── Tablet Portrait — 768px ────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .hero-enhanced {
+    padding-top:    80px;
+    padding-bottom: 60px;
+  }
+
+  .hero-enhanced__badge {
+    font-size:     12px;
+    padding:       7px 16px;
+    margin-bottom: 28px;
+  }
+
+  .hero-enhanced__title {
+    font-size: clamp(32px, 8vw, 48px);
+    gap: 0.2em;
+  }
+
+  .hero-enhanced__subtitle {
+    font-size:     16px;
+    margin-bottom: 48px;
+  }
+
+  .hero-enhanced__stats {
+    max-width: 480px;
+    gap: 12px;
+  }
+
+  .hero-enhanced__stat-card {
+    padding: 18px 16px;
+    min-height: 100px;
+  }
+}
+
+/* ─── Mobile Landscape — 600px ───────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .hero-enhanced__br {
+    display: none;
+  }
+
+  .hero-enhanced__subtitle {
+    font-size: 15px;
+  }
+
+  .hero-enhanced__stats {
+    grid-template-columns: 1fr 1fr;
+    max-width: 360px;
+    gap: 10px;
+  }
+
+  .hero-enhanced__stat-card {
+    padding: 16px 12px;
+    gap: 6px;
+    min-height: 90px;
+  }
+
+  .hero-enhanced__stat-card:hover {
+    transform: translateY(-6px);
+  }
+}
+
+/* ─── Mobile Portrait — 480px ────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .hero-enhanced {
+    padding-top:    60px;
+    padding-bottom: 50px;
+  }
+
+  .hero-enhanced__badge {
+    font-size:     11px;
+    padding:       6px 14px;
+    margin-bottom: 24px;
+  }
+
+  .hero-enhanced__title {
+    font-size:     36px;
+    margin-bottom: 20px;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .hero-enhanced__subtitle {
+    font-size:     15px;
+    margin-bottom: 40px;
+    padding:       0 8px;
+  }
+
+  .hero-enhanced__stats {
+    grid-template-columns: 1fr 1fr;
+    max-width: 340px;
+    gap: 8px;
+  }
+
+  .hero-enhanced__stat-card {
+    padding: 14px 10px;
+    min-height: 85px;
+    gap: 5px;
+  }
+
+  .hero-enhanced__stat-number {
+    font-size: 28px;
+  }
+
+  .hero-enhanced__stat-label {
+    font-size: 9px;
+    letter-spacing: 0.08em;
+  }
+}
+
+/* ─── Small Mobile — 360px ───────────────────────────────────────────────── */
+@media (max-width: 360px) {
+  .hero-enhanced {
+    padding-top:    50px;
+    padding-bottom: 40px;
+  }
+
+  .hero-enhanced__container {
+    padding: 0 12px;
+  }
+
+  .hero-enhanced__badge {
+    font-size:     10px;
+    padding:       5px 12px;
+  }
+
+  .hero-enhanced__title {
+    font-size:     30px;
+    margin-bottom: 16px;
+  }
+
+  .hero-enhanced__subtitle {
+    font-size:     14px;
+    margin-bottom: 32px;
+  }
+
+  .hero-enhanced__stats {
+    grid-template-columns: 1fr;
+    max-width: 280px;
+    gap: 10px;
+  }
+
+  .hero-enhanced__stat-card {
+    padding:        16px 12px;
+    min-height:     auto;
+    flex-direction: row;
+    justify-content: space-between;
+    gap:            12px;
+  }
+
+  .hero-enhanced__stat-label {
+    text-align: right;
+    font-size: 9px;
+  }
+}

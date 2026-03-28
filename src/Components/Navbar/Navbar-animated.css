@@ -1,0 +1,279 @@
+/* =============================================================================
+   Navbar-animated.css — VIGASI Navigation
+   Premium glassmorphism nav, slide-down mount animation, no mobile dropdown
+   ============================================================================= */
+
+/* ─── Main bar ─────────────────────────────────────────────────────────────── */
+.navbar {
+  position:        fixed;
+  top:             0;
+  left:            0;
+  right:           0;
+  height:          var(--nav-height);
+  display:        flex;
+  align-items:    center;
+  justify-content: space-between;
+  padding:         0 clamp(24px, 5vw, 80px);
+  background:      rgba(2, 6, 23, 0.75);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom:  1px solid var(--border-color);
+  z-index:        1000;
+  transition:     background 0.4s ease, box-shadow 0.4s ease;
+}
+
+.navbar--scrolled {
+  background:   rgba(2, 6, 23, 0.97);
+  box-shadow:   0 4px 32px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--border-color);
+}
+
+/* ─── Brand ─────────────────────────────────────────────────────────────── */
+.navbar__brand {
+  display:         flex;
+  align-items:     center;
+  gap:             10px;
+  text-decoration: none;
+  flex-shrink:     0;
+  transition:      transform 0.3s ease;
+}
+
+.navbar__brand:hover {
+  transform: translateY(-1px);
+}
+
+.navbar__logo-icon {
+  width:           34px;
+  height:          34px;
+  background:      var(--gradient-brand);
+  border-radius:   8px;
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  flex-shrink:     0;
+  transition:      transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow:      0 4px 14px rgba(99, 91, 255, 0.35);
+}
+
+.navbar__brand:hover .navbar__logo-icon {
+  transform:  scale(1.06);
+  box-shadow: 0 6px 24px rgba(99, 91, 255, 0.5);
+}
+
+.navbar__brand-name {
+  font-family:    'Inter', sans-serif;
+  font-size:      clamp(15px, 1.5vw, 18px);
+  font-weight:    700;
+  letter-spacing: 0.1em;
+  color:          var(--text-primary);
+  text-transform: uppercase;
+}
+
+/* ─── Navigation Links ─────────────────────────────────────────────────── */
+.navbar__links {
+  display:     flex;
+  align-items: center;
+  gap:         6px;
+}
+
+.navbar__link {
+  display:         inline-flex;
+  align-items:     center;
+  color:           var(--text-secondary);
+  font-family:     'Inter', sans-serif;
+  font-size:       clamp(13px, 1.1vw, 14px);
+  font-weight:     500;
+  padding:         8px clamp(14px, 1.5vw, 22px);
+  border-radius:   var(--radius);
+  text-decoration: none;
+  white-space:     nowrap;
+  transition:      color 0.25s ease, background 0.25s ease;
+  letter-spacing:  0.01em;
+}
+
+.navbar__link:hover {
+  color:      var(--text-primary);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.navbar__link--active {
+  color:           var(--brand-accent) !important;
+  background:      rgba(0, 212, 255, 0.08) !important;
+  font-weight:     600;
+}
+
+/* ─── CTA Button ─────────────────────────────────────────────────────── */
+.navbar__actions {
+  display:     flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.navbar__btn-primary {
+  background:     var(--gradient-brand);
+  color:         #ffffff;
+  border-radius:  var(--radius);
+  padding:       clamp(10px, 1.2vw, 13px) clamp(22px, 2.5vw, 36px);
+  font-family:   'Inter', sans-serif;
+  font-size:     clamp(13px, 1.1vw, 14px);
+  font-weight:   600;
+  text-decoration: none;
+  display:       inline-flex;
+  align-items:  center;
+  white-space:  nowrap;
+  transition:   transform 0.2s ease, box-shadow 0.3s ease;
+  box-shadow:   0 4px 16px rgba(99, 91, 255, 0.35);
+  letter-spacing: 0.01em;
+}
+
+.navbar__btn-primary:hover {
+  transform:  translateY(-2px);
+  box-shadow: 0 8px 32px rgba(99, 91, 255, 0.55);
+}
+
+.navbar__btn-primary:active {
+  transform: translateY(0);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE BREAKPOINTS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Desktop — 1200px ─── */
+@media (max-width: 1200px) {
+  .navbar {
+    padding: 0 clamp(24px, 4vw, 60px);
+  }
+}
+
+/* ─── Tablet landscape — 1024px ─── */
+@media (max-width: 1024px) {
+  .navbar__link {
+    padding: 8px clamp(10px, 1.2vw, 16px);
+    font-size: 13px;
+  }
+}
+
+/* ─── Tablet portrait — 900px ─── */
+@media (max-width: 900px) {
+  .navbar {
+    padding: 0 clamp(20px, 4vw, 40px);
+  }
+
+  .navbar__brand-name {
+    font-size: 16px;
+  }
+
+  .navbar__link {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+
+  .navbar__btn-primary {
+    padding: 10px 20px;
+    font-size: 13px;
+  }
+}
+
+/* ─── Large mobile — 768px ─── */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 20px;
+    height: 64px;
+  }
+
+  .navbar__logo-icon {
+    width:  30px;
+    height: 30px;
+  }
+
+  .navbar__brand-name {
+    font-size: 15px;
+    letter-spacing: 0.08em;
+  }
+
+  .navbar__link {
+    font-size: 12px;
+    padding: 7px 10px;
+  }
+
+  .navbar__btn-primary {
+    padding: 9px 18px;
+    font-size: 12px;
+  }
+}
+
+/* ─── Mobile portrait — 600px ─── */
+@media (max-width: 600px) {
+  .navbar {
+    padding: 0 16px;
+    height: 60px;
+  }
+
+  .navbar__links {
+    gap: 2px;
+  }
+
+  .navbar__link {
+    font-size: 12px;
+    padding: 7px 8px;
+    font-weight: 500;
+  }
+
+  .navbar__btn-primary {
+    padding: 8px 16px;
+    font-size: 12px;
+    box-shadow: 0 2px 10px rgba(99, 91, 255, 0.3);
+  }
+}
+
+/* ─── Small mobile — 480px ─── */
+@media (max-width: 480px) {
+  .navbar {
+    padding: 0 12px;
+    height: 58px;
+  }
+
+  .navbar__logo-icon {
+    width:  28px;
+    height: 28px;
+    border-radius: 6px;
+  }
+
+  .navbar__brand-name {
+    font-size: 14px;
+  }
+
+  .navbar__link {
+    font-size: 11px;
+    padding: 6px 6px;
+  }
+
+  .navbar__btn-primary {
+    padding: 7px 14px;
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+}
+
+/* ─── Extra small — 360px ─── */
+@media (max-width: 360px) {
+  .navbar {
+    padding: 0 10px;
+    height: 54px;
+  }
+
+  .navbar__brand-name {
+    font-size: 13px;
+    letter-spacing: 0.06em;
+  }
+
+  .navbar__link {
+    font-size: 11px;
+    padding: 6px 5px;
+  }
+
+  .navbar__btn-primary {
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+}

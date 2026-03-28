@@ -1,0 +1,226 @@
+/* =============================================================================
+   CTA.css — VIGASI Call to Action Section
+   Premium glassmorphism card with animated gradient border
+   ============================================================================= */
+
+/* ─── Section Wrapper ─────────────────────────────────────────────────────── */
+.cta-section {
+  padding: 0 clamp(20px, 5vw, 48px);
+  margin:  clamp(80px, 10vw, 120px) 0;
+}
+
+/* ─── Glassmorphism Card ───────────────────────────────────────────────────── */
+.cta-inner {
+  position:       relative;
+  background:     var(--bg-glass);
+  border:         1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding:       clamp(48px, 6vw, 72px) clamp(40px, 6vw, 80px);
+  display:       flex;
+  align-items:   center;
+  justify-content: space-between;
+  gap:           clamp(40px, 6vw, 80px);
+  overflow:      hidden;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:    var(--shadow-card);
+}
+
+/* Animated gradient border overlay */
+.cta-inner::before {
+  content:        '';
+  position:       absolute;
+  inset:         -1px;
+  border-radius:  inherit;
+  padding:        1px;
+  background:     var(--gradient-brand);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity:        0.6;
+  pointer-events: none;
+}
+
+/* Ambient glow blob */
+.cta-inner::after {
+  content:     '';
+  position:    absolute;
+  top:         -60%;
+  left:        50%;
+  transform:   translateX(-50%);
+  width:       600px;
+  height:      400px;
+  background:  radial-gradient(ellipse at center, rgba(99, 91, 255, 0.18) 0%, transparent 70%);
+  pointer-events: none;
+  z-index:     0;
+}
+
+/* ─── Text Content ─────────────────────────────────────────────────────────── */
+.cta-text {
+  flex:        1;
+  position:    relative;
+  z-index:     1;
+}
+
+.cta-eyebrow {
+  font-family:    'Inter', sans-serif;
+  font-size:      clamp(11px, 1vw, 13px);
+  font-weight:    600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color:          var(--brand-accent);
+  margin-bottom:  clamp(12px, 1.5vw, 18px);
+}
+
+.cta-headline {
+  font-family:    'Inter', sans-serif;
+  font-size:      clamp(28px, 4.5vw, 52px);
+  font-weight:    800;
+  line-height:    1.1;
+  letter-spacing: -0.03em;
+  color:          var(--text-primary);
+  margin-bottom:  clamp(16px, 2vw, 24px);
+}
+
+.cta-subtext {
+  font-size:   clamp(15px, 1.5vw, 18px);
+  color:       var(--text-secondary);
+  max-width:   480px;
+  line-height: 1.7;
+}
+
+/* ─── Buttons ──────────────────────────────────────────────────────────────── */
+.cta-buttons {
+  display:     flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap:         14px;
+  flex-shrink: 0;
+  flex-wrap:   wrap;
+  position:    relative;
+  z-index:     1;
+}
+
+/* Primary CTA — solid gradient with glow */
+.cta-btn-primary {
+  background:    var(--gradient-brand);
+  color:         #ffffff;
+  border-radius: var(--radius);
+  padding:       clamp(14px, 1.8vw, 18px) clamp(28px, 3.5vw, 40px);
+  font-family:   'Inter', sans-serif;
+  font-size:     clamp(14px, 1.4vw, 16px);
+  font-weight:   600;
+  text-decoration: none;
+  display:       inline-flex;
+  align-items:   center;
+  gap:           10px;
+  white-space:   nowrap;
+  transition:    transform 0.2s ease, box-shadow 0.3s ease;
+  box-shadow:    0 4px 20px rgba(99, 91, 255, 0.4);
+}
+
+.cta-btn-primary:hover {
+  transform:  translateY(-2px);
+  box-shadow: 0 8px 32px rgba(99, 91, 255, 0.6);
+}
+
+.cta-btn-primary:active {
+  transform: translateY(0);
+}
+
+.cta-btn-icon {
+  font-size:   16px;
+  transition:  transform 0.2s ease;
+}
+
+.cta-btn-primary:hover .cta-btn-icon {
+  transform: translateX(4px);
+}
+
+/* Outline secondary button */
+.cta-btn-outline {
+  background:   transparent;
+  color:        var(--text-secondary);
+  border:       1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding:      clamp(13px, 1.8vw, 17px) clamp(28px, 3.5vw, 40px);
+  font-family:  'Inter', sans-serif;
+  font-size:    clamp(14px, 1.4vw, 16px);
+  font-weight:  500;
+  text-decoration: none;
+  display:      inline-flex;
+  align-items:  center;
+  gap:          8px;
+  white-space:  nowrap;
+  transition:   border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.cta-btn-outline:hover {
+  border-color: var(--border-color);
+  color:        var(--text-primary);
+  background:   rgba(255, 255, 255, 0.04);
+}
+
+/* ─── Responsive ───────────────────────────────────────────────────────────── */
+
+@media (max-width: 1024px) {
+  .cta-inner {
+    flex-direction: column;
+    text-align:    center;
+    padding:       clamp(40px, 6vw, 56px) clamp(28px, 4vw, 48px);
+    gap:           clamp(32px, 5vw, 48px);
+  }
+
+  .cta-subtext {
+    max-width: 100%;
+  }
+
+  .cta-buttons {
+    flex-direction: row;
+    align-items:    center;
+    justify-content: center;
+    width:          100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .cta-section {
+    margin: clamp(60px, 8vw, 80px) 0;
+  }
+
+  .cta-buttons {
+    flex-direction: column;
+    width:         100%;
+  }
+
+  .cta-btn-primary,
+  .cta-btn-outline {
+    width:         100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .cta-section {
+    margin: 48px 0;
+    padding: 0 16px;
+  }
+
+  .cta-inner {
+    padding: 32px 20px;
+    gap:     28px;
+  }
+
+  .cta-headline {
+    font-size: clamp(24px, 7vw, 36px);
+  }
+
+  .cta-buttons {
+    gap: 12px;
+  }
+}

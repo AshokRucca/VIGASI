@@ -1,61 +1,45 @@
 /* =============================================================================
-   Footer.css — VIGASI
-   Standalone — self-clears fixed Navbar via --footer-nav-height prop.
-   Mobile layout: LEFT-ALIGNED throughout (matches design screenshots).
-   Breakpoints: 1280 · 1024 · 768 · 600 · 480 · 360
+   Footer.css — VIGASI Footer
+   Premium dark footer with glassmorphism and gradient accents
    ============================================================================= */
 
-:root {
-  --footer-nav-height: 72px;
-  --footer-bg:         #020617;
-  --footer-card-bg:    #0b1220;
-  --footer-border:     rgba(255, 255, 255, 0.07);
-  --footer-text:       #94a3b8;
-  --footer-text-hover: #7dd3fc;
-  --footer-title:      #ffffff;
-  --footer-logo-color: #7dd3fc;
-  --footer-icon-color: #7dd3fc;
-  --footer-gradient:   linear-gradient(135deg, #6366f1 0%, #06b6d4 100%);
-  --footer-glow-color: rgba(99, 102, 241, 0.12);
-}
-
-/* ── Shell ── */
+/* ─── Shell ── */
 .footer {
-  background:  var(--footer-bg);
-  color:       var(--footer-text);
-  position:    relative;
-  overflow:    clip;
-}
-
-.footer__glow {
-  position:    absolute;
-  top:         0;
-  left:        50%;
-  transform:   translateX(-50%);
-  width:       min(800px, 100%);
-  height:      200px;
-  background:  radial-gradient(ellipse at top center, var(--footer-glow-color) 0%, transparent 70%);
-  pointer-events: none;
-}
-
-/* ── Inner wrapper ── */
-.footer__inner {
+  background: var(--bg-main);
+  color:     var(--text-secondary);
   position:  relative;
-  z-index:   1;
+  border-top: 1px solid var(--border-color);
+}
+
+/* Gradient accent line at top */
+.footer::before {
+  content:        '';
+  position:      absolute;
+  top:           -1px;
+  left:          0;
+  right:         0;
+  height:        1px;
+  background:    var(--gradient-brand);
+  opacity:       0.5;
+}
+
+/* ─── Inner wrapper ── */
+.footer__inner {
   max-width: 1200px;
   margin:    0 auto;
-  padding:   clamp(48px, 7vw, 72px) clamp(16px, 4vw, 24px) clamp(28px, 4vw, 44px);
+  padding:   clamp(56px, 7vw, 80px) clamp(24px, 5vw, 48px)
+             clamp(28px, 4vw, 44px);
 }
 
-/* ── Grid: Brand | Company | Solutions | Support ── */
+/* ─── Grid: Brand | Company | Solutions | Support ── */
 .footer__grid {
   display:               grid;
   grid-template-columns: 2fr 1fr 1.4fr 1.2fr;
-  gap:                   clamp(32px, 4vw, 56px) clamp(16px, 3vw, 32px);
-  align-items:           start;
+  gap:                  clamp(32px, 4vw, 56px) clamp(16px, 3vw, 32px);
+  align-items:          start;
 }
 
-/* ── Brand column ── */
+/* ─── Brand column ── */
 .footer__brand-col {
   display:        flex;
   flex-direction: column;
@@ -67,40 +51,38 @@
   gap:         12px;
 }
 
-.footer__logo-badge {
+.footer__logo-icon {
   width:           40px;
   height:          40px;
   min-width:       40px;
+  background:      var(--gradient-brand);
   border-radius:   10px;
-  background:      var(--footer-gradient);
   display:         flex;
   align-items:     center;
   justify-content: center;
-  font-weight:     900;
-  font-size:       17px;
-  color:           #fff;
-  box-shadow:      0 0 0 1px rgba(99,102,241,0.3),
-                   0 4px 16px rgba(6,182,212,0.18);
   flex-shrink:     0;
+  box-shadow:      0 4px 16px rgba(99, 91, 255, 0.35);
 }
 
 .footer__logo-name {
+  font-family:    'Inter', sans-serif;
   font-size:      clamp(18px, 2vw, 22px);
   font-weight:    800;
   letter-spacing: 2px;
-  color:          var(--footer-logo-color);
+  color:          var(--text-primary);
   text-transform: uppercase;
 }
 
 .footer__tagline {
   margin-top:  clamp(14px, 2vw, 20px);
+  font-family:  'Roboto', sans-serif;
   font-size:   clamp(13px, 1.3vw, 14.5px);
-  line-height: 1.78;
-  color:       var(--footer-text);
+  line-height:  1.78;
+  color:        var(--text-secondary);
   max-width:   320px;
 }
 
-/* ── Social ── */
+/* ─── Social ── */
 .footer__social {
   display:    flex;
   gap:        10px;
@@ -113,36 +95,37 @@
   height:          40px;
   min-width:       40px;
   border-radius:   10px;
-  background:      var(--footer-card-bg);
-  border:          1px solid var(--footer-border);
+  background:      var(--bg-glass);
+  border:          1px solid var(--border-color);
   display:         flex;
   align-items:     center;
   justify-content: center;
-  color:           var(--footer-text);
+  color:           var(--text-secondary);
   font-size:       15px;
   text-decoration: none;
-  transition:      background 0.25s ease, color 0.25s ease,
-                   border-color 0.25s ease, transform 0.25s ease;
   flex-shrink:     0;
+  transition:      background 0.25s ease, border-color 0.25s ease,
+                   color 0.25s ease, transform 0.25s ease;
 }
 
 .footer__social-link:hover {
-  background:   rgba(99,102,241,0.15);
-  border-color: rgba(99,102,241,0.35);
-  color:        var(--footer-icon-color);
-  transform:    translateY(-2px);
+  background:    rgba(99, 91, 255, 0.15);
+  border-color:  rgba(99, 91, 255, 0.35);
+  color:         var(--brand-accent);
+  transform:     translateY(-3px);
 }
 
-/* ── Link columns ── */
+/* ─── Link columns ── */
 .footer__link-col {
   display:        flex;
   flex-direction: column;
 }
 
 .footer__col-title {
+  font-family:    'Inter', sans-serif;
   font-size:      clamp(11px, 1.1vw, 12px);
   font-weight:    700;
-  color:          var(--footer-title);
+  color:          var(--text-primary);
   text-transform: uppercase;
   letter-spacing: 2px;
   margin-bottom:  clamp(14px, 2vw, 20px);
@@ -159,34 +142,26 @@
 }
 
 .footer__link {
-  font-size:       clamp(13px, 1.3vw, 14.5px);
-  color:           var(--footer-text);
+  font-family:    'Roboto', sans-serif;
+  font-size:      clamp(13px, 1.3vw, 14.5px);
+  color:          var(--text-secondary);
   text-decoration: none;
-  line-height:     1.4;
-  transition:      color 0.2s ease, padding-left 0.2s ease;
-  display:         inline-block;
+  line-height:    1.4;
+  transition:     color 0.2s ease;
 }
 
 .footer__link:hover {
-  color:        var(--footer-text-hover);
-  padding-left: 4px;
+  color: var(--brand-accent);
 }
 
-/* ── Divider ── */
+/* ─── Divider ── */
 .footer__divider {
   height:     1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    var(--footer-border) 20%,
-    rgba(99,102,241,0.2) 50%,
-    var(--footer-border) 80%,
-    transparent 100%
-  );
-  margin: clamp(28px, 4vw, 40px) 0;
+  background: var(--border-color);
+  margin:     clamp(28px, 4vw, 40px) 0;
 }
 
-/* ── Contact ── */
+/* ─── Contact ── */
 .footer__contact {
   display:     flex;
   flex-wrap:   wrap;
@@ -198,49 +173,46 @@
   display:     flex;
   align-items: center;
   gap:         9px;
+  font-family: 'Roboto', sans-serif;
   font-size:   clamp(13px, 1.3vw, 14.5px);
-  color:       var(--footer-text);
+  color:       var(--text-secondary);
   white-space: normal;
 }
 
 .footer__contact-icon {
-  color:       var(--footer-icon-color);
-  font-size:   clamp(13px, 1.4vw, 15px);
+  color:     var(--brand-accent);
+  font-size: clamp(13px, 1.4vw, 15px);
   flex-shrink: 0;
 }
 
-/* ── Bottom bar ── */
+/* ─── Bottom bar ── */
 .footer__bottom {
   display:         flex;
   align-items:     center;
   justify-content: space-between;
-  flex-wrap:       wrap;
-  gap:             clamp(8px, 2vw, 16px);
+  flex-wrap:      wrap;
+  gap:            clamp(8px, 2vw, 16px);
 }
 
 .footer__copyright {
-  font-size:  clamp(12px, 1.2vw, 13.5px);
-  color:      var(--footer-text);
-  white-space: normal;
-  word-break:  break-word;
+  font-family:  'Roboto', sans-serif;
+  font-size:    clamp(12px, 1.2vw, 13.5px);
+  color:        var(--text-muted);
+  white-space:  normal;
+  word-break:   break-word;
 }
 
 .footer__bottom-tagline {
   font-size:      clamp(11px, 1.1vw, 12.5px);
-  color:          rgba(148,163,184,0.55);
+  color:          var(--text-muted);
   letter-spacing: 0.3px;
   text-align:     right;
+  font-family:    'Roboto', sans-serif;
 }
 
 /* =============================================================================
    RESPONSIVE
    ============================================================================= */
-
-@media (max-width: 1280px) {
-  .footer__grid {
-    gap: clamp(24px, 3.5vw, 40px) clamp(14px, 2.5vw, 24px);
-  }
-}
 
 @media (max-width: 1024px) {
   .footer__grid {
@@ -251,10 +223,10 @@
     gap: 28px 20px;
   }
 
-  .footer__brand-col             { grid-area: brand;     }
-  .footer__link-col:nth-child(2) { grid-area: company;   }
+  .footer__brand-col             { grid-area: brand; }
+  .footer__link-col:nth-child(2) { grid-area: company; }
   .footer__link-col:nth-child(3) { grid-area: solutions; }
-  .footer__link-col:nth-child(4) { grid-area: support;   }
+  .footer__link-col:nth-child(4) { grid-area: support; }
 
   .footer__tagline { max-width: 100%; }
 }
@@ -288,23 +260,13 @@
 
 @media (max-width: 600px) {
   .footer__inner {
-    padding-top:    clamp(80px, 14vw, 96px);
+    padding-top:    clamp(48px, 10vw, 64px);
     padding-bottom: 28px;
     padding-left:   16px;
     padding-right:  16px;
   }
-
-  .footer__grid {
-    grid-template-columns: 1fr 1fr;
-    grid-template-areas:
-      "brand brand"
-      "company solutions"
-      "support support";
-    gap: 28px 16px;
-  }
 }
 
-/* ── 480px: single column, LEFT-ALIGNED throughout ── */
 @media (max-width: 480px) {
   .footer__inner {
     padding-top:    80px;
@@ -320,27 +282,22 @@
       "company"
       "solutions"
       "support";
-    gap:        28px;
-    text-align: left; /* LEFT — not centered */
+    gap: 28px;
+    text-align: left;
   }
 
-  /* All grid areas explicitly named */
-  .footer__brand-col             { grid-area: brand;     align-items: flex-start; }
-  .footer__link-col:nth-child(2) { grid-area: company;   }
+  .footer__brand-col { grid-area: brand; align-items: flex-start; }
+  .footer__link-col:nth-child(2) { grid-area: company; }
   .footer__link-col:nth-child(3) { grid-area: solutions; }
-  .footer__link-col:nth-child(4) { grid-area: support;   }
+  .footer__link-col:nth-child(4) { grid-area: support; }
 
-  /* Brand — left-aligned */
-  .footer__tagline    { text-align: left; max-width: 100%; font-size: 13px; }
-  .footer__social     { justify-content: flex-start; }
+  .footer__tagline     { text-align: left; max-width: 100%; font-size: 13px; }
+  .footer__social      { justify-content: flex-start; }
 
-  /* Links — left-aligned */
-  .footer__col-title  { text-align: left; font-size: 11px; }
-  .footer__links      { align-items: flex-start; }
-  .footer__link       { font-size: 14px; }
-  .footer__link:hover { padding-left: 4px; }
+  .footer__col-title   { text-align: left; font-size: 11px; }
+  .footer__links       { align-items: flex-start; }
+  .footer__link        { font-size: 14px; }
 
-  /* Contact — email + phone inline, location wraps below */
   .footer__contact {
     flex-direction: row;
     flex-wrap:      wrap;
@@ -349,11 +306,10 @@
   }
 
   .footer__contact-item {
-    font-size:       13px;
-    justify-content: flex-start;
+    font-size:         13px;
+    justify-content:   flex-start;
   }
 
-  /* Bottom — left-aligned, stacked */
   .footer__bottom {
     flex-direction: column;
     align-items:    flex-start;
@@ -364,7 +320,6 @@
   .footer__copyright      { text-align: left; font-size: 12px; }
 }
 
-/* ── 360px ── */
 @media (max-width: 360px) {
   .footer__inner {
     padding-left:  12px;
@@ -372,7 +327,7 @@
     padding-top:   80px;
   }
 
-  .footer__logo-badge     { width: 34px; height: 34px; font-size: 15px; }
+  .footer__logo-icon     { width: 34px; height: 34px; }
   .footer__logo-name      { font-size: 16px; letter-spacing: 1.5px; }
   .footer__tagline        { font-size: 12px; }
   .footer__social-link    { width: 36px; height: 36px; }

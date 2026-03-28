@@ -1,0 +1,352 @@
+/* =============================================================================
+   ReviewCard-enhanced.css — VIGASI Review Card (Enhanced)
+   Enhanced hover effects + Perfect mobile responsiveness
+   ============================================================================= */
+
+/* ─── Card Container ─────────────────────────────────────────────────────── */
+.review-card-enhanced {
+  position:        relative;
+  background:      var(--bg-glass);
+  border:          1px solid var(--border-color);
+  border-radius:   var(--radius-lg);
+  padding:         clamp(20px, 3vw, 28px);
+  display:         flex;
+  flex-direction:  column;
+  gap:             clamp(12px, 1.5vw, 16px);
+  height:          100%;
+  min-height:      clamp(260px, 35vw, 320px);
+  overflow:        hidden;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:      var(--shadow-card);
+  transition:      transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+                   box-shadow 0.5s ease,
+                   border-color 0.4s ease,
+                   background 0.4s ease;
+  cursor:          default;
+}
+
+/* Glow layer (hidden by default) */
+.review-card-enhanced::before {
+  content:        '';
+  position:       absolute;
+  inset:         -2px;
+  border-radius:  inherit;
+  background:     var(--gradient-brand);
+  opacity:        0;
+  transition:     opacity 0.4s ease;
+  pointer-events: none;
+  z-index:       -1;
+  filter:        blur(16px);
+}
+
+/* HOVER EFFECT: Card lifts + glows */
+.review-card-enhanced:hover {
+  transform:      translateY(-8px);
+  border-color:   rgba(99, 91, 255, 0.5);
+  background:     rgba(15, 23, 42, 0.8);
+  box-shadow:     var(--shadow-elevated),
+                  0 0 40px rgba(99, 91, 255, 0.3);
+}
+
+.review-card-enhanced:hover::before {
+  opacity: 0.15;
+}
+
+/* ─── Quote Icon ─────────────────────────────────────────────────────────── */
+.review-card-enhanced__quote {
+  position:       absolute;
+  top:            clamp(12px, 2vw, 16px);
+  left:           clamp(14px, 2.5vw, 20px);
+  font-size:      clamp(32px, 5vw, 48px);
+  color:          rgba(99, 91, 255, 0.15);
+  pointer-events: none;
+  z-index:       0;
+  line-height:   1;
+  transition:     color 0.3s ease, transform 0.3s ease;
+}
+
+.review-card-enhanced:hover .review-card-enhanced__quote {
+  color:     rgba(99, 91, 255, 0.25);
+  transform: scale(1.05);
+}
+
+/* ─── Star Rating ────────────────────────────────────────────────────────── */
+.review-card-enhanced__stars {
+  display:         flex;
+  gap:             3px;
+  font-size:       clamp(12px, 1.4vw, 14px);
+  color:           #fbbf24;
+  letter-spacing:  2px;
+  position:        relative;
+  z-index:        1;
+  transition:      transform 0.3s ease;
+}
+
+.review-card-enhanced:hover .review-card-enhanced__stars {
+  transform: scale(1.05);
+}
+
+/* ─── Review Text ────────────────────────────────────────────────────────── */
+.review-card-enhanced__text {
+  font-family:   'Inter', sans-serif;
+  font-size:     clamp(14px, 1.4vw, 15px);
+  font-weight:   400;
+  color:         var(--text-secondary);
+  line-height:   1.75;
+  flex:          1;
+  position:      relative;
+  z-index:       1;
+  transition:    color 0.3s ease;
+}
+
+.review-card-enhanced:hover .review-card-enhanced__text {
+  color: var(--text-primary);
+}
+
+/* ─── Reviewer Info ──────────────────────────────────────────────────────── */
+.review-card-enhanced__info {
+  display:     flex;
+  align-items: center;
+  gap:         clamp(12px, 1.5vw, 16px);
+  padding-top: clamp(12px, 1.5vw, 16px);
+  border-top:  1px solid var(--border-subtle);
+  position:    relative;
+  z-index:    1;
+  transition:  border-color 0.3s ease;
+}
+
+.review-card-enhanced:hover .review-card-enhanced__info {
+  border-color: var(--border-color);
+}
+
+/* Avatar */
+.review-card-enhanced__avatar {
+  width:            clamp(40px, 5vw, 48px);
+  height:           clamp(40px, 5vw, 48px);
+  min-width:        clamp(40px, 5vw, 48px);
+  border-radius:    var(--radius-md);
+  background:       var(--gradient-brand);
+  display:          flex;
+  align-items:      center;
+  justify-content:  center;
+  flex-shrink:      0;
+  box-shadow:       0 4px 12px rgba(99, 91, 255, 0.3);
+  transition:       transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.review-card-enhanced:hover .review-card-enhanced__avatar {
+  transform:  scale(1.05);
+  box-shadow: 0 6px 20px rgba(99, 91, 255, 0.5);
+}
+
+.review-card-enhanced__initial {
+  font-family: 'Inter', sans-serif;
+  font-size:   clamp(16px, 2vw, 18px);
+  font-weight:  700;
+  color:       #ffffff;
+}
+
+/* Details */
+.review-card-enhanced__details {
+  display:        flex;
+  flex-direction: column;
+  gap:            clamp(2px, 0.4vw, 4px);
+  min-width:      0;
+  flex:          1;
+}
+
+.review-card-enhanced__name {
+  font-family:   'Inter', sans-serif;
+  font-size:     clamp(13px, 1.3vw, 14px);
+  font-weight:   600;
+  color:         var(--text-primary);
+  line-height:   1.3;
+  white-space:   nowrap;
+  overflow:      hidden;
+  text-overflow: ellipsis;
+}
+
+.review-card-enhanced__role {
+  font-family:   'Inter', sans-serif;
+  font-size:     clamp(11px, 1.1vw, 12px);
+  font-weight:   400;
+  color:         var(--text-muted);
+  line-height:   1.3;
+  white-space:   nowrap;
+  overflow:      hidden;
+  text-overflow: ellipsis;
+}
+
+/* Industry Tag */
+.review-card-enhanced__tag {
+  display:         inline-block;
+  font-family:     'Inter', sans-serif;
+  font-size:       clamp(9px, 0.9vw, 10px);
+  font-weight:     600;
+  padding:         3px clamp(8px, 1vw, 10px);
+  border-radius:   var(--radius-pill);
+  text-transform:  uppercase;
+  letter-spacing:  0.06em;
+  margin-top:      clamp(3px, 0.5vw, 5px);
+  width:           fit-content;
+  background:      rgba(0, 212, 255, 0.1);
+  color:           var(--brand-accent);
+  border:          1px solid rgba(0, 212, 255, 0.2);
+  transition:      background 0.3s ease, border-color 0.3s ease;
+}
+
+.review-card-enhanced:hover .review-card-enhanced__tag {
+  background:   rgba(0, 212, 255, 0.15);
+  border-color: rgba(0, 212, 255, 0.35);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE BREAKPOINTS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Tablet Portrait — 768px ────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .review-card-enhanced {
+    padding:     20px 18px;
+    min-height:  280px;
+    gap:         12px;
+  }
+
+  .review-card-enhanced__text {
+    font-size: 14px;
+  }
+
+  .review-card-enhanced:hover {
+    transform: translateY(-6px);
+  }
+}
+
+/* ─── Mobile Landscape — 600px ───────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .review-card-enhanced {
+    padding:    18px 16px;
+    min-height: 260px;
+    gap:        10px;
+  }
+
+  .review-card-enhanced__quote {
+    font-size: 36px;
+    top:       10px;
+    left:      12px;
+  }
+
+  .review-card-enhanced__stars {
+    font-size: 12px;
+  }
+
+  .review-card-enhanced__text {
+    font-size: 14px;
+  }
+
+  .review-card-enhanced__info {
+    padding-top: 10px;
+  }
+}
+
+/* ─── Mobile Portrait — 480px ────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .review-card-enhanced {
+    padding:    16px 14px;
+    min-height: auto;
+    gap:        10px;
+  }
+
+  .review-card-enhanced__quote {
+    font-size: 32px;
+  }
+
+  .review-card-enhanced__stars {
+    font-size: 11px;
+    gap:       2px;
+  }
+
+  .review-card-enhanced__text {
+    font-size:   13px;
+    line-height: 1.65;
+  }
+
+  .review-card-enhanced__avatar {
+    width:     40px;
+    height:    40px;
+    min-width: 40px;
+  }
+
+  .review-card-enhanced__initial {
+    font-size: 16px;
+  }
+
+  .review-card-enhanced__name {
+    font-size: 13px;
+  }
+
+  .review-card-enhanced__role {
+    font-size: 11px;
+  }
+
+  .review-card-enhanced__tag {
+    font-size:      9px;
+    padding:        2px 8px;
+    letter-spacing: 0.04em;
+  }
+
+  /* Reduced hover effect on mobile */
+  .review-card-enhanced:hover {
+    transform: translateY(-4px);
+  }
+}
+
+/* ─── Small Mobile — 360px ───────────────────────────────────────────────── */
+@media (max-width: 360px) {
+  .review-card-enhanced {
+    padding: 14px 12px;
+    gap:     8px;
+  }
+
+  .review-card-enhanced__quote {
+    font-size: 28px;
+    top:       8px;
+    left:      10px;
+  }
+
+  .review-card-enhanced__stars {
+    font-size: 10px;
+  }
+
+  .review-card-enhanced__text {
+    font-size: 13px;
+  }
+
+  .review-card-enhanced__info {
+    gap:         10px;
+    padding-top: 8px;
+  }
+
+  .review-card-enhanced__avatar {
+    width:     36px;
+    height:    36px;
+    min-width: 36px;
+  }
+
+  .review-card-enhanced__initial {
+    font-size: 14px;
+  }
+
+  .review-card-enhanced__name {
+    font-size: 12px;
+  }
+
+  .review-card-enhanced__role {
+    font-size: 10px;
+  }
+
+  .review-card-enhanced__tag {
+    font-size: 8px;
+    padding:   2px 6px;
+  }
+}

@@ -1,0 +1,106 @@
+/* =============================================================================
+   Testimonials.css — VIGASI Testimonials Section
+   Premium dark section with glassmorphism cards
+   ============================================================================= */
+
+/* ─── Section Wrapper ─────────────────────────────────────────────────────── */
+.testimonials-section {
+  padding:    clamp(60px, 8vw, 100px) 0;
+  background: var(--bg-main);
+  position:   relative;
+  overflow:   hidden;
+}
+
+/* Subtle top gradient line */
+.testimonials-section::before {
+  content:        '';
+  position:       absolute;
+  top:            0;
+  left:           10%;
+  right:          10%;
+  height:         1px;
+  background:     linear-gradient(90deg,
+    transparent 0%,
+    var(--border-color) 30%,
+    var(--border-color) 70%,
+    transparent 100%);
+  pointer-events: none;
+}
+
+.testimonials-header {
+  margin-bottom: clamp(48px, 6vw, 72px);
+}
+
+.testimonials-header:last-child {
+  margin-bottom: 0;
+}
+
+/* ─── Section Label ────────────────────────────────────────────────────── */
+.section-label {
+  font-family:    'Inter', sans-serif;
+  font-size:      clamp(11px, 1.1vw, 13px);
+  font-weight:    700;
+  color:          var(--brand-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: clamp(24px, 3vw, 36px);
+  display:       flex;
+  align-items:   center;
+  gap:           10px;
+}
+
+.section-label::before {
+  content:         '';
+  display:        inline-block;
+  width:          6px;
+  height:         6px;
+  background:     var(--brand-accent);
+  border-radius:  50%;
+  box-shadow:     0 0 8px var(--brand-accent);
+  flex-shrink:    0;
+}
+
+/* ─── Reviews Grid ────────────────────────────────────────────────────── */
+.reviews-grid {
+  display:               grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:                   clamp(16px, 2.5vw, 24px);
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────────── */
+
+@media (max-width: 1024px) {
+  .reviews-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .reviews-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .reviews-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .testimonials-section {
+    padding: 48px 0;
+  }
+
+  .testimonials-header {
+    margin-bottom: 40px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    margin-bottom: 20px;
+  }
+}

@@ -1,0 +1,14 @@
+/* =============================================================================
+   AnimatedCounter.css
+   Premium animated counter — gradient number, smooth count-up
+   ============================================================================= */
+
+.animated-counter {
+  display:          inline-block;
+  font-family:      'Inter', sans-serif;
+  font-variant-numeric: tabular-nums;
+  background:       var(--gradient-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip:  text;
+}
